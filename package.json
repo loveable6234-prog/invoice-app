@@ -1,0 +1,8 @@
+{
+  "name": "invoice-app",
+  "private": true,
+  "scripts": {},
+  "workspaces": [
+    "apps/*"
+  ]
+}
