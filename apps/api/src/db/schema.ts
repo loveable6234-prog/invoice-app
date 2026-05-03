@@ -229,9 +229,10 @@ export const clients = pgTable(
       table.businessId,
       table.deletedAt
     ),
+    // ⚡ Bolt: Add lowercase index on clients name for faster case-insensitive searches
     businessLowerNameIdx: index('idx_clients_business_lower_name').on(
       table.businessId,
-      table.name
+      sql`lower(${table.name})` as any
     ),
   })
 );
