@@ -1,0 +1,3 @@
+## 2024-05-03 - [Inefficient case-insensitive search index]
+**Learning:** Found an index on `clients.name` that was named `idx_clients_business_lower_name` but was actually missing the `lower()` wrap on the column in Drizzle schema, making it useless for case-insensitive operations. Drizzle doesn't perfectly support expression indexes yet without `sql` and type casting, and the generated migration needs manual fixing because it quotes the raw SQL as a column name.
+**Action:** Fixed the `clients` schema to use `lower(name)` and manually corrected the generated migration file to include the correct postgres expression syntax `(lower("name"))`.
