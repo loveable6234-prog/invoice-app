@@ -1,0 +1,3 @@
+## 2024-05-15 - Missing DB Indexes for Third-Party Lookups
+**Learning:** Tables synchronized with third-party systems (like Stripe subscriptions) often lack indexes on the foreign identifiers (like `stripeCustomerId` and `stripeSubscriptionId`). This leads to full table scans when webhooks or API events need to look up internal records by external IDs, causing a major performance bottleneck for background processing.
+**Action:** Always verify that foreign/external identifiers mapped in DB schemas have corresponding unique or non-unique indexes, especially if they are frequently used in webhook handlers to resolve local entities.
