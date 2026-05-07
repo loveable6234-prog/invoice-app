@@ -189,8 +189,8 @@ export const businessMembers = pgTable(
       .notNull(),
   },
   (table) => ({
+    // ⚡ Bolt: Removed redundant businessIdx since unqBusinessUser automatically creates an index for businessId lookups.
     unqBusinessUser: unique().on(table.businessId, table.userId),
-    businessIdx: index('idx_business_members_business_id').on(table.businessId),
     userIdx: index('idx_business_members_user_id').on(table.userId),
   })
 );
@@ -618,11 +618,8 @@ export const subscriptions = pgTable('subscriptions', {
   updatedAt: timestamp('updated_at', { withTimezone: true })
     .defaultNow()
     .notNull(),
-}, (table) => {
-  return {
-    businessIdx: index('idx_subscriptions_business_id').on(table.businessId),
-  };
 });
+// ⚡ Bolt: Removed redundant businessIdx since businessId has a .unique() constraint which implicitly creates an index.
 
 export const priceChangeLog = pgTable(
   'price_change_log',
