@@ -8,6 +8,27 @@
       "when": 1777719208302,
       "tag": "0000_tan_vision",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1778151880379,
+      "tag": "0001_deep_jack_flag",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1778152749014,
+      "tag": "0002_gray_shiver_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1778152843189,
+      "tag": "0003_light_winter_soldier",
+      "breakpoints": true
     }
   ]
 }
