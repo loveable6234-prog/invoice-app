@@ -190,7 +190,7 @@ export const businessMembers = pgTable(
   },
   (table) => ({
     unqBusinessUser: unique().on(table.businessId, table.userId),
-    businessIdx: index('idx_business_members_business_id').on(table.businessId),
+    // Performance: businessIdx is fully covered by the unqBusinessUser index (same leftmost column)
     userIdx: index('idx_business_members_user_id').on(table.userId),
   })
 );
@@ -595,7 +595,7 @@ export const subscriptions = pgTable('subscriptions', {
   id: uuid('id').primaryKey(),
   businessId: uuid('business_id')
     .notNull()
-    .unique()
+    .unique() // Performance: .unique() automatically creates an index, no separate index() needed
     .references(() => businesses.id, { onDelete: 'cascade' }),
   stripeCustomerId: text('stripe_customer_id'),
   stripeSubscriptionId: text('stripe_subscription_id'),
@@ -618,10 +618,6 @@ export const subscriptions = pgTable('subscriptions', {
   updatedAt: timestamp('updated_at', { withTimezone: true })
     .defaultNow()
     .notNull(),
-}, (table) => {
-  return {
-    businessIdx: index('idx_subscriptions_business_id').on(table.businessId),
-  };
 });
 
 export const priceChangeLog = pgTable(
