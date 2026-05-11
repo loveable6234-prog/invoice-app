@@ -1,0 +1,4 @@
+## 2024-05-11 - Enforce Secure Defaults for Schema Authorization Columns
+**Vulnerability:** A missing NOT NULL constraint and default value on the `business_members.role` authorization column allowed the potential for users to be inserted with a `NULL` role, which could lead to authorization bypasses or unexpected elevated privileges.
+**Learning:** Database schemas for authorization or role-based access must have secure defaults defined at the schema level to ensure principle of least privilege, rather than relying solely on application-level logic to set values correctly.
+**Prevention:** Always use `.notNull()` and a safe `.default()` value (e.g., 'viewer') for any role or authorization column in Drizzle ORM schemas. When adding `.notNull()` to an existing column, ensure the generated SQL migration includes a manual `UPDATE` statement to backfill existing `NULL` rows before applying the `SET NOT NULL` constraint to avoid deployment failures.
