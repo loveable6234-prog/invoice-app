@@ -190,7 +190,9 @@ export const businessMembers = pgTable(
   },
   (table) => ({
     unqBusinessUser: unique().on(table.businessId, table.userId),
-    businessIdx: index('idx_business_members_business_id').on(table.businessId),
+    // Performance optimization: Removed redundant index on `businessId`.
+    // The composite unique constraint `unqBusinessUser` on `(businessId, userId)`
+    // already creates a database index that fully covers its leftmost column (`businessId`).
     userIdx: index('idx_business_members_user_id').on(table.userId),
   })
 );

@@ -1,0 +1,1 @@
+DROP INDEX IF EXISTS "idx_business_members_business_id";
