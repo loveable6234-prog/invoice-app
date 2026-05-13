@@ -1,0 +1,3 @@
+## 2024-05-13 - Avoid redundant database indexes in Drizzle ORM
+**Learning:** When using Drizzle ORM, `.unique()` constraints (like `unqBusinessUser: unique().on(table.businessId, table.userId)`) and column-level `.unique()` constraints already fully cover the leftmost columns in composite unique indexes and single column unique indexes. Automatically generated single-column indexes on these same or leftmost columns (e.g. via `index()`) are redundant and slow down `INSERT`s and `UPDATE`s unnecessarily.
+**Action:** When adding indexes, verify if a composite unique constraint or column-level unique constraint already covers the intended column(s). Remove explicit single-column indexes if covered.
