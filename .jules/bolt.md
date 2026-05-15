@@ -1,0 +1,3 @@
+## 2026-05-15 - Redundant database indexes impact on write performance
+**Learning:** Drizzle ORM's `.unique()` constraints automatically create a database index. Additionally, composite unique indexes fully cover their leftmost columns. Adding explicit single-column indexes on these same or leftmost columns is redundant, increases database size unnecessarily, and harms write performance (INSERT/UPDATE/DELETE) since the database has to maintain multiple identical index structures.
+**Action:** When adding unique constraints or composite indexes in Drizzle, avoid creating explicit `index()` definitions for the exact same columns or the leftmost columns of composite indexes.
