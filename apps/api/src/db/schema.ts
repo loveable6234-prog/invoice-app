@@ -141,7 +141,7 @@ export const users = pgTable('users', {
 });
 
 export const businesses = pgTable('businesses', {
-  id: uuid('id').primaryKey(),
+  id: uuid('id').primaryKey().default(uuidV7()),
   ownerId: uuid('owner_id')
     .notNull()
     .references(() => users.id, { onDelete: 'restrict' }),
@@ -171,7 +171,7 @@ export const businesses = pgTable('businesses', {
 export const businessMembers = pgTable(
   'business_members',
   {
-    id: uuid('id').primaryKey(),
+    id: uuid('id').primaryKey().default(uuidV7()),
     businessId: uuid('business_id')
       .notNull()
       .references(() => businesses.id, { onDelete: 'cascade' }),
@@ -205,7 +205,7 @@ export const invoiceNumberSequences = pgTable('invoice_number_sequences', {
 export const clients = pgTable(
   'clients',
   {
-    id: uuid('id').primaryKey(),
+    id: uuid('id').primaryKey().default(uuidV7()),
     businessId: uuid('business_id')
       .notNull()
       .references(() => businesses.id, { onDelete: 'cascade' }),
@@ -239,7 +239,7 @@ export const clients = pgTable(
 export const items = pgTable(
   'items',
   {
-    id: uuid('id').primaryKey(),
+    id: uuid('id').primaryKey().default(uuidV7()),
     businessId: uuid('business_id')
       .notNull()
       .references(() => businesses.id, { onDelete: 'cascade' }),
@@ -269,7 +269,7 @@ export const items = pgTable(
 export const recurringInvoices = pgTable(
   'recurring_invoices',
   {
-    id: uuid('id').primaryKey(),
+    id: uuid('id').primaryKey().default(uuidV7()),
     businessId: uuid('business_id')
       .notNull()
       .references(() => businesses.id, { onDelete: 'cascade' }),
@@ -306,7 +306,7 @@ export const recurringInvoices = pgTable(
 export const invoices = pgTable(
   'invoices',
   {
-    id: uuid('id').primaryKey(),
+    id: uuid('id').primaryKey().default(uuidV7()),
     businessId: uuid('business_id')
       .notNull()
       .references(() => businesses.id, { onDelete: 'restrict' }),
@@ -369,7 +369,7 @@ export const invoices = pgTable(
 export const invoiceLines = pgTable(
   'invoice_lines',
   {
-    id: uuid('id').primaryKey(),
+    id: uuid('id').primaryKey().default(uuidV7()),
     invoiceId: uuid('invoice_id')
       .notNull()
       .references(() => invoices.id, { onDelete: 'cascade' }),
@@ -405,7 +405,7 @@ export const invoiceLines = pgTable(
 export const estimates = pgTable(
   'estimates',
   {
-    id: uuid('id').primaryKey(),
+    id: uuid('id').primaryKey().default(uuidV7()),
     businessId: uuid('business_id')
       .notNull()
       .references(() => businesses.id, { onDelete: 'restrict' }),
@@ -465,7 +465,7 @@ export const estimates = pgTable(
 export const estimateLines = pgTable(
   'estimate_lines',
   {
-    id: uuid('id').primaryKey(),
+    id: uuid('id').primaryKey().default(uuidV7()),
     estimateId: uuid('estimate_id')
       .notNull()
       .references(() => estimates.id, { onDelete: 'cascade' }),
@@ -501,7 +501,7 @@ export const estimateLines = pgTable(
 export const payments = pgTable(
   'payments',
   {
-    id: uuid('id').primaryKey(),
+    id: uuid('id').primaryKey().default(uuidV7()),
     invoiceId: uuid('invoice_id')
       .notNull()
       .references(() => invoices.id, { onDelete: 'restrict' }),
@@ -533,7 +533,7 @@ export const payments = pgTable(
 export const expenses = pgTable(
   'expenses',
   {
-    id: uuid('id').primaryKey(),
+    id: uuid('id').primaryKey().default(uuidV7()),
     businessId: uuid('business_id')
       .notNull()
       .references(() => businesses.id, { onDelete: 'cascade' }),
@@ -569,7 +569,7 @@ export const expenses = pgTable(
 export const invoiceEvents = pgTable(
   'invoice_events',
   {
-    id: uuid('id').primaryKey(),
+    id: uuid('id').primaryKey().default(uuidV7()),
     invoiceId: uuid('invoice_id')
       .notNull()
       .references(() => invoices.id, { onDelete: 'cascade' }),
@@ -592,7 +592,7 @@ export const invoiceEvents = pgTable(
 );
 
 export const subscriptions = pgTable('subscriptions', {
-  id: uuid('id').primaryKey(),
+  id: uuid('id').primaryKey().default(uuidV7()),
   businessId: uuid('business_id')
     .notNull()
     .unique()
@@ -627,7 +627,7 @@ export const subscriptions = pgTable('subscriptions', {
 export const priceChangeLog = pgTable(
   'price_change_log',
   {
-    id: uuid('id').primaryKey(),
+    id: uuid('id').primaryKey().default(uuidV7()),
     businessId: uuid('business_id')
       .notNull()
       .references(() => businesses.id, { onDelete: 'cascade' }),
@@ -649,7 +649,7 @@ export const priceChangeLog = pgTable(
 export const apiKeys = pgTable(
   'api_keys',
   {
-    id: uuid('id').primaryKey(),
+    id: uuid('id').primaryKey().default(uuidV7()),
     businessId: uuid('business_id')
       .notNull()
       .references(() => businesses.id, { onDelete: 'cascade' }),
@@ -674,7 +674,7 @@ export const apiKeys = pgTable(
 );
 
 export const webhooks = pgTable('webhooks', {
-  id: uuid('id').primaryKey(),
+  id: uuid('id').primaryKey().default(uuidV7()),
   businessId: uuid('business_id')
     .notNull()
     .references(() => businesses.id, { onDelete: 'cascade' }),
@@ -697,7 +697,7 @@ export const webhooks = pgTable('webhooks', {
 export const webhookDeliveries = pgTable(
   'webhook_deliveries',
   {
-    id: uuid('id').primaryKey(),
+    id: uuid('id').primaryKey().default(uuidV7()),
     webhookId: uuid('webhook_id')
       .notNull()
       .references(() => webhooks.id, { onDelete: 'cascade' }),
@@ -726,7 +726,7 @@ export const webhookDeliveries = pgTable(
 export const auditLog = pgTable(
   'audit_log',
   {
-    id: uuid('id').primaryKey(),
+    id: uuid('id').primaryKey().default(uuidV7()),
     businessId: uuid('business_id')
       .notNull()
       .references(() => businesses.id, { onDelete: 'cascade' }),
