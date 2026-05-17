@@ -190,7 +190,9 @@ export const businessMembers = pgTable(
   },
   (table) => ({
     unqBusinessUser: unique().on(table.businessId, table.userId),
-    businessIdx: index('idx_business_members_business_id').on(table.businessId),
+    // Removed redundant index 'idx_business_members_business_id' on businessId
+    // since the unqBusinessUser unique constraint already creates a covering index
+    // where businessId is the leftmost column.
     userIdx: index('idx_business_members_user_id').on(table.userId),
   })
 );
@@ -620,7 +622,8 @@ export const subscriptions = pgTable('subscriptions', {
     .notNull(),
 }, (table) => {
   return {
-    businessIdx: index('idx_subscriptions_business_id').on(table.businessId),
+    // Removed redundant index 'idx_subscriptions_business_id' on businessId
+    // since the column already has a .unique() constraint which implicitly creates an index.
   };
 });
 
