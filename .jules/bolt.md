@@ -1,0 +1,3 @@
+## 2026-05-18 - Redundant Database Indexes in Drizzle ORM
+**Learning:** In Drizzle ORM (and PostgreSQL), when a column has a `.unique()` constraint or is the leftmost column of a composite unique index (`unique().on(table.colA, table.colB)`), the database automatically creates an index. Adding a separate, explicit `index()` on those exact same columns is redundant, wastes storage space, and creates unnecessary overhead during write operations (INSERT/UPDATE/DELETE).
+**Action:** When reviewing schemas or optimizing DB performance, check for redundant single-column indexes on columns that already have `.unique()` constraints or are the primary left-most column of composite unique constraints.
