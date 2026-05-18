@@ -1,32 +1,27 @@
 import { drizzle } from 'drizzle-orm/postgres-js';
 import { migrate } from 'drizzle-orm/postgres-js/migrator';
 import postgres from 'postgres';
-import * as dotenv from 'dotenv';
-import path from 'path';
+import 'dotenv/config';
 
-// Load .env relative to project root
-dotenv.config({ path: path.resolve(__dirname, '../../../../.env') });
+const connectionString = process.env.DATABASE_URL;
 
-const runMigrate = async () => {
-  if (!process.env.DATABASE_URL) {
-    throw new Error('DATABASE_URL is not defined in the environment');
-  }
+if (!connectionString) {
+  throw new Error('DATABASE_URL is missing in environment variables');
+}
 
-  const sql = postgres(process.env.DATABASE_URL, { max: 1 });
-  const db = drizzle(sql);
+// Disable prefetch as it is not supported for "Transaction" pool mode
+const client = postgres(connectionString, { max: 1 });
+const db = drizzle(client);
 
+async function main() {
   console.log('Running migrations...');
+  await migrate(db, { migrationsFolder: './drizzle' });
+  console.log('Migrations complete!');
+  await client.end();
+  process.exit(0);
+}
 
-  const migrationsFolder = path.resolve(__dirname, '../../drizzle');
-
-  await migrate(db, { migrationsFolder });
-
-  console.log('Migrations complete');
-
-  await sql.end();
-};
-
-runMigrate().catch((err) => {
+main().catch((err) => {
   console.error('Migration failed:', err);
   process.exit(1);
 });
