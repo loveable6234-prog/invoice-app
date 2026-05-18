@@ -8,6 +8,13 @@
       "when": 1777719208302,
       "tag": "0000_tan_vision",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1779101154940,
+      "tag": "0001_fantastic_cerise",
+      "breakpoints": true
     }
   ]
 }
