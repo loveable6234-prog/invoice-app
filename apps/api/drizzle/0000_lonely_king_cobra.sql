@@ -1,6 +1,3 @@
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
-CREATE EXTENSION IF NOT EXISTS pg_trgm;
-CREATE EXTENSION IF NOT EXISTS citext;
 DO $$ BEGIN
  CREATE TYPE "public"."billing_interval" AS ENUM('monthly', 'annual');
 EXCEPTION
@@ -68,7 +65,7 @@ EXCEPTION
 END $$;
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "api_keys" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"business_id" uuid NOT NULL,
 	"name" text NOT NULL,
 	"key_hash" text NOT NULL,
@@ -81,7 +78,7 @@ CREATE TABLE IF NOT EXISTS "api_keys" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "audit_log" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"business_id" uuid NOT NULL,
 	"actor_user_id" uuid,
 	"actor_api_key_id" uuid,
@@ -96,7 +93,7 @@ CREATE TABLE IF NOT EXISTS "audit_log" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "business_members" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"business_id" uuid NOT NULL,
 	"user_id" uuid NOT NULL,
 	"role" "business_member_role",
@@ -108,7 +105,7 @@ CREATE TABLE IF NOT EXISTS "business_members" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "businesses" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"owner_id" uuid NOT NULL,
 	"name" text NOT NULL,
 	"logo_url" text,
@@ -124,7 +121,7 @@ CREATE TABLE IF NOT EXISTS "businesses" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "clients" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"business_id" uuid NOT NULL,
 	"name" text NOT NULL,
 	"email" text,
@@ -139,7 +136,7 @@ CREATE TABLE IF NOT EXISTS "clients" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "estimate_lines" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"estimate_id" uuid NOT NULL,
 	"item_id" uuid,
 	"description" text NOT NULL,
@@ -155,7 +152,7 @@ CREATE TABLE IF NOT EXISTS "estimate_lines" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "estimates" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"business_id" uuid NOT NULL,
 	"client_id" uuid NOT NULL,
 	"number" text NOT NULL,
@@ -185,7 +182,7 @@ CREATE TABLE IF NOT EXISTS "estimates" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "expenses" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"business_id" uuid NOT NULL,
 	"amount_cents" bigint NOT NULL,
 	"currency" char(3) NOT NULL,
@@ -202,7 +199,7 @@ CREATE TABLE IF NOT EXISTS "expenses" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "invoice_events" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"invoice_id" uuid NOT NULL,
 	"type" "invoice_event_type",
 	"channel" "delivery_channel",
@@ -212,7 +209,7 @@ CREATE TABLE IF NOT EXISTS "invoice_events" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "invoice_lines" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"invoice_id" uuid NOT NULL,
 	"item_id" uuid,
 	"description" text NOT NULL,
@@ -233,7 +230,7 @@ CREATE TABLE IF NOT EXISTS "invoice_number_sequences" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "invoices" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"business_id" uuid NOT NULL,
 	"client_id" uuid NOT NULL,
 	"number" text NOT NULL,
@@ -264,7 +261,7 @@ CREATE TABLE IF NOT EXISTS "invoices" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "items" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"business_id" uuid NOT NULL,
 	"name" text NOT NULL,
 	"description" text,
@@ -278,7 +275,7 @@ CREATE TABLE IF NOT EXISTS "items" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "payments" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"invoice_id" uuid NOT NULL,
 	"amount_cents" bigint NOT NULL,
 	"currency" char(3) NOT NULL,
@@ -295,7 +292,7 @@ CREATE TABLE IF NOT EXISTS "payments" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "price_change_log" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"business_id" uuid NOT NULL,
 	"old_price_cents" bigint,
 	"new_price_cents" bigint,
@@ -306,7 +303,7 @@ CREATE TABLE IF NOT EXISTS "price_change_log" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "recurring_invoices" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"business_id" uuid NOT NULL,
 	"client_id" uuid NOT NULL,
 	"template_json" jsonb NOT NULL,
@@ -324,7 +321,7 @@ CREATE TABLE IF NOT EXISTS "recurring_invoices" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "subscriptions" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"business_id" uuid NOT NULL,
 	"stripe_customer_id" text,
 	"stripe_subscription_id" text,
@@ -355,7 +352,7 @@ CREATE TABLE IF NOT EXISTS "users" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "webhook_deliveries" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"webhook_id" uuid NOT NULL,
 	"event_type" text NOT NULL,
 	"payload_json" jsonb NOT NULL,
@@ -369,7 +366,7 @@ CREATE TABLE IF NOT EXISTS "webhook_deliveries" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "webhooks" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"business_id" uuid NOT NULL,
 	"url" text NOT NULL,
 	"secret" text NOT NULL,
