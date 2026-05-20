@@ -190,7 +190,6 @@ export const businessMembers = pgTable(
   },
   (table) => ({
     unqBusinessUser: unique().on(table.businessId, table.userId),
-    businessIdx: index('idx_business_members_business_id').on(table.businessId),
     userIdx: index('idx_business_members_user_id').on(table.userId),
   })
 );
