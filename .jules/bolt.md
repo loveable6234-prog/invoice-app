@@ -1,0 +1,3 @@
+## 2024-05-21 - Remove Redundant Unique Indexes
+**Learning:** Drizzle ORM's `.unique()` constraint automatically creates a database index. Additionally, composite unique indexes fully cover queries filtering on their leftmost columns. Explicitly creating separate `.index()` definitions on these exact same columns is redundant and wastes database resources (storage and write-time performance).
+**Action:** When adding `.unique()` on a column or combination of columns, verify if any standalone `.index()` definitions on the same column (or leftmost columns) exist and remove them to optimize performance.

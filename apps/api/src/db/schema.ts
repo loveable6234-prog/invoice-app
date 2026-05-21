@@ -190,7 +190,7 @@ export const businessMembers = pgTable(
   },
   (table) => ({
     unqBusinessUser: unique().on(table.businessId, table.userId),
-    businessIdx: index('idx_business_members_business_id').on(table.businessId),
+    // businessIdx is redundant because unqBusinessUser unique constraint covers businessId as its leftmost column
     userIdx: index('idx_business_members_user_id').on(table.userId),
   })
 );
@@ -618,11 +618,9 @@ export const subscriptions = pgTable('subscriptions', {
   updatedAt: timestamp('updated_at', { withTimezone: true })
     .defaultNow()
     .notNull(),
-}, (table) => {
-  return {
-    businessIdx: index('idx_subscriptions_business_id').on(table.businessId),
-  };
-});
+}
+// No explicit index needed on businessId because the .unique() constraint on it automatically creates one
+);
 
 export const priceChangeLog = pgTable(
   'price_change_log',
