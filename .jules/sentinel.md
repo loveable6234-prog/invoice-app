@@ -1,0 +1,4 @@
+## 2024-05-21 - Enforce Secure Defaults for Roles
+**Vulnerability:** The `role` column in the `business_members` table lacked a `.notNull()` constraint and a safe `.default()` value, potentially allowing unintended privilege escalation or undefined behavior if a user was added without an explicitly set role.
+**Learning:** Drizzle ORM schemas require explicit `.notNull()` and safe `.default()` values on authorization and role fields to enforce secure defaults and the principle of least privilege at the database schema level.
+**Prevention:** Always ensure authorization-related fields (like roles or permissions) have `.notNull()` constraints and use the lowest privilege level (e.g., 'viewer') as their default value to prevent accidental elevation of privileges. When adding these constraints retroactively, ensure migrations include an `UPDATE` statement to handle existing `NULL` values before applying `SET NOT NULL`.
