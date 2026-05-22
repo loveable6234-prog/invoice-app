@@ -1,0 +1,3 @@
+## 2024-05-22 - Redundant Database Indexes
+**Learning:** In Drizzle ORM/PostgreSQL, adding an explicit index on a column that is already part of a `unique().on(...)` constraint (as the leftmost column) or has a `.unique()` inline constraint is redundant. PostgreSQL automatically creates an index for unique constraints, and composite indexes fully cover queries filtering by their leftmost columns.
+**Action:** Before explicitly indexing a column, check if it's already covered by a unique constraint or is the leftmost column of a composite unique index. Removing these redundant indexes reduces database memory overhead and speeds up insertions/updates.
