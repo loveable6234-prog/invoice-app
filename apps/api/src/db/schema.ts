@@ -1,3 +1,4 @@
+import { inet } from "drizzle-orm/pg-core";
 import {
   pgTable,
   pgEnum,
@@ -729,7 +730,7 @@ export const auditLog = pgTable(
     id: uuid('id').primaryKey(),
     businessId: uuid('business_id')
       .notNull()
-      .references(() => businesses.id, { onDelete: 'cascade' }),
+      .references(() => businesses.id, { onDelete: 'restrict' }),
     actorUserId: uuid('actor_user_id').references(() => users.id, {
       onDelete: 'set null',
     }),
@@ -741,7 +742,7 @@ export const auditLog = pgTable(
     entityId: uuid('entity_id'),
     beforeJson: jsonb('before_json'),
     afterJson: jsonb('after_json'),
-    ipAddress: text('ip_address'), // we can use text or specialized type if needed
+    ipAddress: inet('ip_address'), // we can use text or specialized type if needed
     userAgent: text('user_agent'),
     createdAt: timestamp('created_at', { withTimezone: true })
       .defaultNow()
