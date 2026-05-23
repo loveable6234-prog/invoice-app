@@ -8,6 +8,20 @@
       "when": 1777719208302,
       "tag": "0000_tan_vision",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1779532982399,
+      "tag": "0001_low_gabe_jones",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1779533524616,
+      "tag": "0002_gifted_bulldozer",
+      "breakpoints": true
     }
   ]
 }
