@@ -178,7 +178,8 @@ export const businessMembers = pgTable(
     userId: uuid('user_id')
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
-    role: businessMemberRoleEnum('role'),
+    // SECURITY CONCERN: Ensure principle of least privilege with secure default
+    role: businessMemberRoleEnum('role').default('viewer').notNull(),
     invitedAt: timestamp('invited_at', { withTimezone: true }),
     joinedAt: timestamp('joined_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true })
