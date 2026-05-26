@@ -1,0 +1,3 @@
+## 2025-01-23 - Redundant Database Indexes in Drizzle ORM
+**Learning:** Drizzle's `.unique()` constraints automatically create database indexes, and composite unique indexes fully cover their leftmost columns in PostgreSQL. Explicitly defining a separate `index()` on those same leftmost columns creates redundant B-trees that unnecessarily degrade write performance (INSERT/UPDATE/DELETE) and consume extra database memory and storage.
+**Action:** Always verify if a field or combination of fields is already covered by a `.unique()` constraint (either inline or as a composite index) before adding an explicit `index()`.
