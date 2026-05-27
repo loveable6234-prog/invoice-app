@@ -1,0 +1,4 @@
+## 2024-05-18 - Missing strict default and notNull on critical role field
+**Vulnerability:** The `role` column in the `business_members` table lacked a `.default()` and `.notNull()` constraint. This could lead to a scenario where a user is added without a designated role, potentially defaulting to or escalating privileges depending on how null roles are evaluated in the authorization layer.
+**Learning:** Security defaults matter. In database schemas defining permissions, missing constraints could cause the application to behave unexpectedly during authorization checks, violating the principle of least privilege.
+**Prevention:** Enforce secure defaults and the principle of least privilege in Drizzle ORM schemas by ensuring authorization and role fields are strictly `.notNull()` with a safe `.default()` value. Always explicitly define `.default('viewer').notNull()` (or equivalent lowest privilege) for all role fields in the database schema.
