@@ -1,0 +1,3 @@
+## 2024-05-28 - Redundant Database Indexes in Drizzle ORM
+**Learning:** In Drizzle ORM schemas, when an explicit `.unique()` constraint is applied to a column or an explicit composite `unique()` index is defined, the database will automatically use that index for queries that match its leftmost columns. Manually declaring an additional `index()` on those exact same columns creates an unnecessary, redundant database index that negatively impacts write performance and storage.
+**Action:** Always check if a `.unique()` or composite `unique()` index already covers the column(s) being queried before declaring a new manual `index()` on the same or leftmost columns in Drizzle schemas.
