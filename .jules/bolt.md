@@ -1,0 +1,3 @@
+## 2024-05-24 - Redundant Indexes in Drizzle ORM
+**Learning:** In PostgreSQL via Drizzle ORM, creating a composite `unique()` constraint or a column-level `.unique()` constraint automatically creates an underlying B-tree index. Adding an explicit `index()` on the exact same column (or the leftmost column of a composite unique constraint) is redundant, increases storage size, and slightly degrades write performance without any read benefit.
+**Action:** When designing or modifying schemas in Drizzle, rely on the implicit indexes created by `unique()` for the leftmost column and avoid declaring explicit redundant `index()` definitions for them.
