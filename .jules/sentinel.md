@@ -1,0 +1,4 @@
+## 2025-06-01 - Enforce Secure Default Role for Business Members
+**Vulnerability:** The `role` column in the `business_members` table lacked a `.notNull()` constraint and secure default, potentially allowing business members to be created with a `NULL` or undefined role, bypassing authorization checks or violating the principle of least privilege.
+**Learning:** All authorization and role fields must strictly define `.notNull()` with a safe `.default()` value at the database level to ensure no users can be created with ambiguous permissions. It's critical to write migrations carefully by manually setting an `UPDATE` block before enforcing `NOT NULL` to handle existing records.
+**Prevention:** Always set secure defaults and `.notNull()` for any Drizzle ORM schema defining authorization, roles, or permissions.
