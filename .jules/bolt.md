@@ -1,0 +1,3 @@
+## 2024-06-02 - Redundant Drizzle Indexes
+**Learning:** Drizzle ORM `.unique()` constraints automatically create a database index, and composite unique indexes fully cover their leftmost columns in Postgres. Creating a separate `index()` on the exact same leftmost column (like `businessId` when a unique constraint already exists on `businessId, userId`) creates bloat, slowing down inserts/updates and consuming unnecessary disk space.
+**Action:** Always check existing unique constraints or composite indexes before adding a new single-column index on the leftmost column of an existing composite index.
