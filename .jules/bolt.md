@@ -1,0 +1,3 @@
+## 2024-06-03 - Avoid Redundant Indexes for Unique Constraints
+**Learning:** B-Tree indexes created implicitly by unique constraints (e.g. `unqBusinessUser` on `businessId, userId`) or unique column definitions (e.g. `.unique()` on `businessId`) already fully cover searches on their leftmost column. Creating a separate, explicit index on that exact same leftmost column (like `businessIdx` on `businessId`) is redundant, wastes storage space, and creates unnecessary write overhead during database inserts and updates.
+**Action:** When adding unique composite constraints or unique columns, skip creating explicit separate indexes for their leftmost columns to optimize database size and write performance.
