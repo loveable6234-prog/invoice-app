@@ -190,7 +190,7 @@ export const businessMembers = pgTable(
   },
   (table) => ({
     unqBusinessUser: unique().on(table.businessId, table.userId),
-    businessIdx: index('idx_business_members_business_id').on(table.businessId),
+    // Performance: Removing businessIdx as it is redundantly covered by the unqBusinessUser leftmost column
     userIdx: index('idx_business_members_user_id').on(table.userId),
   })
 );
@@ -618,10 +618,6 @@ export const subscriptions = pgTable('subscriptions', {
   updatedAt: timestamp('updated_at', { withTimezone: true })
     .defaultNow()
     .notNull(),
-}, (table) => {
-  return {
-    businessIdx: index('idx_subscriptions_business_id').on(table.businessId),
-  };
 });
 
 export const priceChangeLog = pgTable(
