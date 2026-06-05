@@ -363,6 +363,7 @@ export const invoices = pgTable(
       'idx_invoices_idempotency_key_partial'
     ).on(table.businessId, table.idempotencyKey).where(sql`${table.idempotencyKey} IS NOT NULL`),
     parentRecurringIdx: index('idx_invoices_parent_recurring_id').on(table.parentRecurringId),
+    businessCreatedAtIdx: index('idx_invoices_business_created_at').on(table.businessId, table.createdAt).where(sql`${table.deletedAt} IS NULL`),
   })
 );
 
@@ -459,6 +460,7 @@ export const estimates = pgTable(
       'idx_estimates_idempotency_key_partial'
     ).on(table.businessId, table.idempotencyKey).where(sql`${table.idempotencyKey} IS NOT NULL`),
     convertedInvoiceIdx: index('idx_estimates_converted_invoice_id').on(table.convertedInvoiceId),
+    businessCreatedAtIdx: index('idx_estimates_business_created_at').on(table.businessId, table.createdAt).where(sql`${table.deletedAt} IS NULL`),
   })
 );
 

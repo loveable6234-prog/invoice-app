@@ -1,0 +1,2 @@
+CREATE INDEX IF NOT EXISTS "idx_estimates_business_created_at" ON "estimates" ("business_id","created_at") WHERE "deleted_at" IS NULL;--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "idx_invoices_business_created_at" ON "invoices" ("business_id","created_at") WHERE "deleted_at" IS NULL;
