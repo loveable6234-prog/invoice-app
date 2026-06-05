@@ -1,0 +1,4 @@
+## 2025-06-05 - Prevent Casual Deletion of Financial Records and Audit Logs
+**Vulnerability:** Critical financial records (`expenses`) and audit logs (`auditLog`) were configured to be casually deleted when their associated `businessId` was deleted due to the `onDelete: 'cascade'` rule in the Drizzle schema. This allows for anonymization or casual loss of financial and audit history if an entity is removed.
+**Learning:** Using `onDelete: 'cascade'` on `businessId` in critical tables bypasses soft-deletes or retention policies necessary for financial or compliance purposes. Such relationships need to enforce explicit protection rather than cascading removals automatically.
+**Prevention:** Always use `onDelete: 'restrict'` for core financial tables and audit trails to prevent accidental or intentional sweeping deletions when a parent record is removed. Use explicit manual deletion handling with appropriate access control and logging.
