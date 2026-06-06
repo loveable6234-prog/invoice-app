@@ -1,0 +1,4 @@
+## 2024-06-06 - Prevent Cascade Deletion of Financial and Audit Records
+**Vulnerability:** Financial records (e.g., invoices, recurring invoices, expenses, payments, subscriptions) and audit logs were configured with `ON DELETE CASCADE` foreign key relationships to their parent business entity. This allows unauthorized or accidental deletion of critical historical and compliance data if a business or user is deleted.
+**Learning:** `ON DELETE CASCADE` is dangerous for domain models that require strict compliance and historical tracking. Financial and audit data must be retained even if parent entities are deleted or suspended.
+**Prevention:** Always use `ON DELETE RESTRICT` (or soft deletes with `deleted_at`) for financial, compliance, and audit log tables. Never use `CASCADE` deletions for these sensitive tables.
