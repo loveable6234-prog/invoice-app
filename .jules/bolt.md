@@ -1,0 +1,3 @@
+## 2024-06-09 - Missing Indexes on Third-Party Lookup IDs
+**Learning:** Third-party lookup IDs (like `stripeCustomerId` and `stripeSubscriptionId` in the `subscriptions` table) must always have database indexes. Without them, webhook processing can cause full table scans during high-throughput operations.
+**Action:** Always explicitly add database indexes for third-party lookup IDs when designing database schemas.
