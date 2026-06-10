@@ -621,6 +621,15 @@ export const subscriptions = pgTable('subscriptions', {
 }, (table) => {
   return {
     businessIdx: index('idx_subscriptions_business_id').on(table.businessId),
+    // ⚡ Bolt: Added explicit partial indexes for third-party lookup IDs.
+    // 🎯 Why: Prevents O(N) full table scans during high-frequency webhook processing (e.g., Stripe events).
+    // 📊 Impact: Changes O(N) linear scans to O(log N) index lookups, drastically reducing DB load.
+    stripeCustomerIdx: index('idx_subscriptions_stripe_customer_id').on(
+      table.stripeCustomerId
+    ).where(sql`${table.stripeCustomerId} IS NOT NULL`),
+    stripeSubscriptionIdx: index('idx_subscriptions_stripe_subscription_id').on(
+      table.stripeSubscriptionId
+    ).where(sql`${table.stripeSubscriptionId} IS NOT NULL`),
   };
 });
 
