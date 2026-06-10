@@ -372,7 +372,7 @@ export const invoiceLines = pgTable(
     id: uuid('id').primaryKey(),
     invoiceId: uuid('invoice_id')
       .notNull()
-      .references(() => invoices.id, { onDelete: 'cascade' }),
+      .references(() => invoices.id, { onDelete: 'restrict' }),
     itemId: uuid('item_id').references(() => items.id, {
       onDelete: 'set null',
     }),
@@ -468,7 +468,7 @@ export const estimateLines = pgTable(
     id: uuid('id').primaryKey(),
     estimateId: uuid('estimate_id')
       .notNull()
-      .references(() => estimates.id, { onDelete: 'cascade' }),
+      .references(() => estimates.id, { onDelete: 'restrict' }),
     itemId: uuid('item_id').references(() => items.id, {
       onDelete: 'set null',
     }),
@@ -536,7 +536,7 @@ export const expenses = pgTable(
     id: uuid('id').primaryKey(),
     businessId: uuid('business_id')
       .notNull()
-      .references(() => businesses.id, { onDelete: 'cascade' }),
+      .references(() => businesses.id, { onDelete: 'restrict' }),
     amountCents: bigint('amount_cents', { mode: 'number' }).notNull(),
     currency: char('currency', { length: 3 }).notNull(),
     vendor: text('vendor'),
@@ -572,7 +572,7 @@ export const invoiceEvents = pgTable(
     id: uuid('id').primaryKey(),
     invoiceId: uuid('invoice_id')
       .notNull()
-      .references(() => invoices.id, { onDelete: 'cascade' }),
+      .references(() => invoices.id, { onDelete: 'restrict' }),
     type: invoiceEventTypeEnum('type'),
     channel: deliveryChannelEnum('channel'), // nullable
     metadataJson: jsonb('metadata_json'),
@@ -729,7 +729,7 @@ export const auditLog = pgTable(
     id: uuid('id').primaryKey(),
     businessId: uuid('business_id')
       .notNull()
-      .references(() => businesses.id, { onDelete: 'cascade' }),
+      .references(() => businesses.id, { onDelete: 'restrict' }),
     actorUserId: uuid('actor_user_id').references(() => users.id, {
       onDelete: 'set null',
     }),
