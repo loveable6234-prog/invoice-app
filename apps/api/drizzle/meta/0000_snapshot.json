@@ -918,7 +918,8 @@
             "business_id",
             "idempotency_key"
           ],
-          "isUnique": true
+          "isUnique": true,
+          "where": "\"idempotency_key\" IS NOT NULL"
         },
         "idx_estimates_converted_invoice_id": {
           "name": "idx_estimates_converted_invoice_id",
@@ -1559,7 +1560,8 @@
             "business_id",
             "idempotency_key"
           ],
-          "isUnique": true
+          "isUnique": true,
+          "where": "\"idempotency_key\" IS NOT NULL"
         },
         "idx_invoices_parent_recurring_id": {
           "name": "idx_invoices_parent_recurring_id",
@@ -1837,7 +1839,8 @@
           "columns": [
             "stripe_payment_intent_id"
           ],
-          "isUnique": false
+          "isUnique": false,
+          "where": "\"stripe_payment_intent_id\" IS NOT NULL"
         }
       },
       "foreignKeys": {
@@ -2387,7 +2390,8 @@
           "columns": [
             "next_retry_at"
           ],
-          "isUnique": false
+          "isUnique": false,
+          "where": "\"delivered_at\" IS NULL"
         }
       },
       "foreignKeys": {
