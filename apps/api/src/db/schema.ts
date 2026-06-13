@@ -620,7 +620,12 @@ export const subscriptions = pgTable('subscriptions', {
     .notNull(),
 }, (table) => {
   return {
-    businessIdx: index('idx_subscriptions_business_id').on(table.businessId),
+    stripeCustomerIdIdx: index('idx_subscriptions_stripe_customer_id')
+      .on(table.stripeCustomerId)
+      .where(sql`${table.stripeCustomerId} IS NOT NULL`),
+    stripeSubscriptionIdIdx: index('idx_subscriptions_stripe_subscription_id')
+      .on(table.stripeSubscriptionId)
+      .where(sql`${table.stripeSubscriptionId} IS NOT NULL`),
   };
 });
 
