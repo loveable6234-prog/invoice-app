@@ -1,0 +1,4 @@
+## 2025-02-28 - [Data Integrity & Security] Use RESTRICT instead of CASCADE for critical records
+**Vulnerability:** Financial records (expenses) and security audit logs used `ON DELETE CASCADE` on their `businessId` foreign keys.
+**Learning:** If a parent business is deleted, `CASCADE` casually deletes all related financial records and critical audit trails. This compromises data integrity (losing financial history) and security/non-repudiation (losing the record of who did what).
+**Prevention:** Financial records, invoices, payments, expenses, and audit logs must use `ON DELETE RESTRICT` (or `SET NULL` if appropriate and handled correctly, though `RESTRICT` is safer for required relations) to prevent casual deletion and ensure explicit handling of critical data removal.
