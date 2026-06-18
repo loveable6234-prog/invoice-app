@@ -1,0 +1,4 @@
+## 2024-06-18 - Prevent Cascading Deletion of Financial Records
+**Vulnerability:** The `expenses` and `auditLog` tables had `onDelete: 'cascade'` set on their foreign keys to `businesses`, allowing financial and security records to be casually deleted if a business was deleted.
+**Learning:** Financial data (invoices, payments, expenses) and security records (audit logs) must always use `onDelete: 'restrict'` (or similar) to prevent accidental data loss and maintain immutable histories for compliance.
+**Prevention:** Always use `onDelete: 'restrict'` for core financial and audit tables. Only use `onDelete: 'cascade'` for non-critical operational data like sessions, api_keys, or temporary tokens.
