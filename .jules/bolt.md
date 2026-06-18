@@ -1,0 +1,3 @@
+## 2024-05-18 - Missing indexes on third-party webhook lookups
+**Learning:** Third-party IDs like `stripe_customer_id` and `stripe_subscription_id` require indexing. Webhooks frequently use these external IDs to look up records. Without indexes, these lookups result in full table scans during high-throughput webhook processing.
+**Action:** Always explicitly add database indexes for third-party lookup IDs to prevent full table scans.
