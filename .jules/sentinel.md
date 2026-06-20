@@ -1,0 +1,4 @@
+## 2024-06-20 - Prevent Casual Deletion of Financial and Compliance Records
+**Vulnerability:** Financial (`expenses`) and compliance (`auditLog`) records were configured to cascade delete when a `businessId` was deleted (`ON DELETE CASCADE`).
+**Learning:** This allows for accidental, cascading data loss for critical business records that are usually required for historical accounting and compliance reasons. A malicious or accidental business deletion could unexpectedly wipe out an entire audit trail or expense history.
+**Prevention:** Always use `onDelete: 'restrict'` for financial or compliance records attached to a core entity (like a business or user) to prevent casual, implicit deletion. To delete a business, these dependent financial/compliance records must be manually purged or archived first.
