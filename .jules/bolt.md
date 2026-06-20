@@ -1,0 +1,3 @@
+## 2024-06-20 - Indexing Third-Party Lookup IDs for Webhooks
+**Learning:** High-throughput webhook processing can suffer from performance bottlenecks if third-party lookup IDs (like `stripeCustomerId` and `stripeSubscriptionId` in the `subscriptions` table) are unindexed, leading to expensive full table scans.
+**Action:** Always explicitly add database indexes for third-party lookup IDs to ensure efficient querying during automated background operations like webhook processing.
