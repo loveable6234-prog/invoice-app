@@ -1,0 +1,3 @@
+## 2024-06-21 - Add missing database indexes for Stripe lookup IDs
+**Learning:** Found that the `subscriptions` table was missing indexes on `stripeCustomerId` and `stripeSubscriptionId`, which could result in full table scans during high-throughput webhook operations since these are commonly queried by Stripe events.
+**Action:** Always explicitly add database indexes for third-party lookup IDs to prevent full table scans.

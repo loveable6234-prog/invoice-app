@@ -621,6 +621,8 @@ export const subscriptions = pgTable('subscriptions', {
 }, (table) => {
   return {
     businessIdx: index('idx_subscriptions_business_id').on(table.businessId),
+    stripeCustomerIdx: index('idx_subscriptions_stripe_customer').on(table.stripeCustomerId),
+    stripeSubscriptionIdx: index('idx_subscriptions_stripe_subscription').on(table.stripeSubscriptionId),
   };
 });
 
