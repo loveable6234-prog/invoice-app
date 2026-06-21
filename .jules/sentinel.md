@@ -1,0 +1,4 @@
+## 2024-06-21 - [Prevent Casual Deletion of Financial and Audit Records]
+**Vulnerability:** Financial (`expenses`) and audit (`audit_log`) records used `onDelete: 'cascade'` for their foreign keys to the `businesses` table, meaning that if a business was deleted, all related financial and audit records would be silently and automatically deleted as well.
+**Learning:** Cascading deletions on critical financial and audit logs violate compliance and data retention requirements. They represent a significant security risk, as a malicious actor or an accidental operation could wipe out an entire organization's financial history and audit trail by deleting the parent record.
+**Prevention:** Critical records (financial, billing, audit) should always use `onDelete: 'restrict'` (or `set null` if appropriate) to prevent casual, automated deletion, ensuring explicit intent is required to destroy such data.
