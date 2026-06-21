@@ -536,7 +536,8 @@ export const expenses = pgTable(
     id: uuid('id').primaryKey(),
     businessId: uuid('business_id')
       .notNull()
-      .references(() => businesses.id, { onDelete: 'cascade' }),
+      // Security: Prevent casual deletion of financial records
+      .references(() => businesses.id, { onDelete: 'restrict' }),
     amountCents: bigint('amount_cents', { mode: 'number' }).notNull(),
     currency: char('currency', { length: 3 }).notNull(),
     vendor: text('vendor'),
@@ -729,7 +730,8 @@ export const auditLog = pgTable(
     id: uuid('id').primaryKey(),
     businessId: uuid('business_id')
       .notNull()
-      .references(() => businesses.id, { onDelete: 'cascade' }),
+      // Security: Prevent casual deletion of audit records
+      .references(() => businesses.id, { onDelete: 'restrict' }),
     actorUserId: uuid('actor_user_id').references(() => users.id, {
       onDelete: 'set null',
     }),
