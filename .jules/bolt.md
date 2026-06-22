@@ -1,0 +1,3 @@
+## 2024-06-22 - Indexing Third-Party Lookup IDs
+**Learning:** Missing database indexes on third-party lookup IDs like `stripeCustomerId` and `stripeSubscriptionId` in the subscriptions table can cause full table scans during high-throughput operations such as webhook processing, leading to significant performance bottlenecks.
+**Action:** Always explicitly add database indexes for third-party lookup IDs to prevent full table scans and ensure optimal backend performance.
