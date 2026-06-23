@@ -1,0 +1,3 @@
+## 2024-06-23 - Indexing Third-Party Lookup IDs
+**Learning:** High-throughput backend processes, such as webhook deliveries, often need to query tables using third-party IDs (like `stripeCustomerId` and `stripeSubscriptionId`). If these columns lack explicit database indexes, the database will be forced to perform full table scans on every query, drastically degrading performance as the data grows.
+**Action:** Always verify that every foreign key or frequent third-party lookup ID used in high-volume query paths has a corresponding index. Explicitly add these indexes using Drizzle ORM's index function in the schema configuration.
