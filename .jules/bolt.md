@@ -1,0 +1,3 @@
+## 2024-10-24 - Missing indexes on external ID lookups
+**Learning:** High-throughput backend operations (like Stripe webhooks) frequently query the database using external entity IDs (e.g., \`stripeCustomerId\`, \`stripeSubscriptionId\`). Without explicit indexes on these columns, the database is forced to perform full table scans for every incoming webhook, causing significant performance degradation and potential timeout issues during load spikes.
+**Action:** Always add explicit database indexes for third-party lookup IDs (e.g., Stripe, PayPal, Auth0) that are used as primary query keys in webhook handlers or external integrations.
