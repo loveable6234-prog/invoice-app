@@ -1,0 +1,4 @@
+## 2024-06-25 - Prevent Accidental Deletion of Financial/Audit Records
+**Vulnerability:** The `expenses` and `auditLog` tables used `ON DELETE CASCADE` for their foreign keys to the `businesses` table. This means if a business was deleted, all associated expenses and audit logs would be permanently lost, which violates financial record keeping and auditing principles.
+**Learning:** Financial and audit records must be immutable or restricted from deletion to maintain a reliable paper trail. Deleting a parent entity should not silently erase the system's history.
+**Prevention:** Never use `ON DELETE CASCADE` on critical tables like invoices, payments, expenses, or audit logs. Always use `ON DELETE restrict` to enforce intentionality and require manual cleanup or archiving if deletion is absolutely necessary.
