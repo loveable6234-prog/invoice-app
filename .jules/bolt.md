@@ -1,0 +1,3 @@
+## 2024-06-26 - Missing Indexes on Third-Party Lookup IDs
+**Learning:** High-throughput operations, like webhook processing from third-party services (e.g., Stripe), can suffer from performance bottlenecks if the tables being queried lack explicit indexes on the lookup IDs (e.g., `stripeCustomerId`, `stripeSubscriptionId`). This leads to full table scans and slows down the system.
+**Action:** Always verify and explicitly add database indexes for third-party lookup IDs to prevent full table scans.
