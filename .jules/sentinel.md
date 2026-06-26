@@ -1,0 +1,4 @@
+## 2024-06-26 - Prevent accidental mass deletion of financial records
+**Vulnerability:** Financial records (`expenses` and `audit_log`) were using `ON DELETE CASCADE` for their business foreign keys, meaning deleting a business would automatically and irrevocably delete all associated financial history.
+**Learning:** Financial records must be retained for compliance and auditing purposes even if a business is removed. Cascading deletions pose a massive risk to data integrity for financial applications.
+**Prevention:** Always use `onDelete: 'restrict'` for core financial tables (like `invoices`, `payments`, `expenses`, and `audit_log`) to prevent casual deletion and ensure explicit handling of business teardown processes.
