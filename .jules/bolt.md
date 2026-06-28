@@ -1,0 +1,3 @@
+## 2025-06-28 - Indexes on 3rd-party Lookup IDs
+**Learning:** Third-party lookup IDs, such as `stripeCustomerId` and `stripeSubscriptionId`, are frequently queried during asynchronous processes like webhook processing. Without indexes, these queries result in full table scans, becoming a performance bottleneck under high load.
+**Action:** Always add partial database indexes on third-party lookup IDs (e.g., using `WHERE id IS NOT NULL`) to optimize these frequent lookups.
