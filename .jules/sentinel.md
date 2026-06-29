@@ -1,0 +1,4 @@
+## 2024-06-29 - Prevent cascading deletes for financial and audit records
+**Vulnerability:** Financial (`expenses`) and logging (`audit_log`) records were vulnerable to accidental or unauthorized mass deletion due to the `onDelete: 'cascade'` configuration in their foreign keys referencing the `businesses` table.
+**Learning:** `ON DELETE CASCADE` represents a serious data integrity and non-repudiation risk for financial transaction logs, audit trails, and expense records, which often must be retained for compliance and security auditing regardless of the status of their parent business entities.
+**Prevention:** Explicitly apply `onDelete: 'restrict'` or `onDelete: 'set null'` (depending on business logic) for critical financial, invoice, expense, and audit records to enforce application-level constraint checks and prevent silent cascading data loss.
