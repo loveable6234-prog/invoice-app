@@ -1,0 +1,3 @@
+## 2024-07-01 - Webhook High-Throughput Processing Bottlenecks
+**Learning:** Third-party lookup IDs (like `stripeCustomerId` and `stripeSubscriptionId` in the `subscriptions` table) are frequently queried during high-throughput webhook processing. Without explicitly adding database indexes for these fields, the application performs full table scans, severely impacting database performance and potentially causing connection timeouts or resource exhaustion.
+**Action:** Always explicitly add database indexes for third-party lookup IDs (e.g., `stripeCustomerId`, `stripeSubscriptionId`) when designing schemas that involve webhook processing or frequent lookups based on external identifiers.
