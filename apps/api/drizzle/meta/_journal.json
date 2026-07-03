@@ -8,6 +8,13 @@
       "when": 1777719208302,
       "tag": "0000_tan_vision",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1783077301708,
+      "tag": "0001_bizarre_black_tarantula",
+      "breakpoints": true
     }
   ]
 }
