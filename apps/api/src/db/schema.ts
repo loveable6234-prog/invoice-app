@@ -621,6 +621,15 @@ export const subscriptions = pgTable('subscriptions', {
 }, (table) => {
   return {
     businessIdx: index('idx_subscriptions_business_id').on(table.businessId),
+    // Performance: Partial indexes for third-party lookup IDs.
+    // Prevents full table scans when looking up subscriptions during high-throughput
+    // Stripe webhook processing. Impact: O(1) lookups instead of O(N) table scans.
+    stripeCustomerIdx: index('idx_subscriptions_stripe_customer_id')
+      .on(table.stripeCustomerId)
+      .where(sql`${table.stripeCustomerId} IS NOT NULL`),
+    stripeSubscriptionIdx: index('idx_subscriptions_stripe_subscription_id')
+      .on(table.stripeSubscriptionId)
+      .where(sql`${table.stripeSubscriptionId} IS NOT NULL`),
   };
 });
 
