@@ -1,5 +1,5 @@
 {
-  "id": "b5d80b51-95fc-40e5-8a59-e35c91206a9d",
+  "id": "47a7b0e4-64e0-4ba1-8c93-d13162098eda",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "6",
   "dialect": "postgresql",
@@ -12,7 +12,8 @@
           "name": "id",
           "type": "uuid",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */"
         },
         "business_id": {
           "name": "business_id",
@@ -109,7 +110,8 @@
           "name": "id",
           "type": "uuid",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */"
         },
         "business_id": {
           "name": "business_id",
@@ -263,7 +265,8 @@
           "name": "id",
           "type": "uuid",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */"
         },
         "business_id": {
           "name": "business_id",
@@ -375,7 +378,8 @@
           "name": "id",
           "type": "uuid",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */"
         },
         "owner_id": {
           "name": "owner_id",
@@ -491,7 +495,8 @@
           "name": "id",
           "type": "uuid",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */"
         },
         "business_id": {
           "name": "business_id",
@@ -606,7 +611,8 @@
           "name": "id",
           "type": "uuid",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */"
         },
         "estimate_id": {
           "name": "estimate_id",
@@ -740,7 +746,8 @@
           "name": "id",
           "type": "uuid",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */"
         },
         "business_id": {
           "name": "business_id",
@@ -918,7 +925,8 @@
             "business_id",
             "idempotency_key"
           ],
-          "isUnique": true
+          "isUnique": true,
+          "where": "\"idempotency_key\" IS NOT NULL"
         },
         "idx_estimates_converted_invoice_id": {
           "name": "idx_estimates_converted_invoice_id",
@@ -996,7 +1004,8 @@
           "name": "id",
           "type": "uuid",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */"
         },
         "business_id": {
           "name": "business_id",
@@ -1124,7 +1133,8 @@
           "name": "id",
           "type": "uuid",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */"
         },
         "invoice_id": {
           "name": "invoice_id",
@@ -1203,7 +1213,8 @@
           "name": "id",
           "type": "uuid",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */"
         },
         "invoice_id": {
           "name": "invoice_id",
@@ -1374,7 +1385,8 @@
           "name": "id",
           "type": "uuid",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */"
         },
         "business_id": {
           "name": "business_id",
@@ -1559,7 +1571,8 @@
             "business_id",
             "idempotency_key"
           ],
-          "isUnique": true
+          "isUnique": true,
+          "where": "\"idempotency_key\" IS NOT NULL"
         },
         "idx_invoices_parent_recurring_id": {
           "name": "idx_invoices_parent_recurring_id",
@@ -1637,7 +1650,8 @@
           "name": "id",
           "type": "uuid",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */"
         },
         "business_id": {
           "name": "business_id",
@@ -1739,7 +1753,8 @@
           "name": "id",
           "type": "uuid",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */"
         },
         "invoice_id": {
           "name": "invoice_id",
@@ -1837,7 +1852,8 @@
           "columns": [
             "stripe_payment_intent_id"
           ],
-          "isUnique": false
+          "isUnique": false,
+          "where": "\"stripe_payment_intent_id\" IS NOT NULL"
         }
       },
       "foreignKeys": {
@@ -1866,7 +1882,8 @@
           "name": "id",
           "type": "uuid",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */"
         },
         "business_id": {
           "name": "business_id",
@@ -1947,7 +1964,8 @@
           "name": "id",
           "type": "uuid",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */"
         },
         "business_id": {
           "name": "business_id",
@@ -2102,7 +2120,8 @@
           "name": "id",
           "type": "uuid",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */"
         },
         "business_id": {
           "name": "business_id",
@@ -2239,7 +2258,7 @@
           "type": "uuid",
           "primaryKey": true,
           "notNull": true,
-          "default": "gen_random_uuid()"
+          "default": "gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */"
         },
         "email": {
           "name": "email",
@@ -2308,7 +2327,8 @@
           "name": "id",
           "type": "uuid",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */"
         },
         "webhook_id": {
           "name": "webhook_id",
@@ -2387,7 +2407,8 @@
           "columns": [
             "next_retry_at"
           ],
-          "isUnique": false
+          "isUnique": false,
+          "where": "\"delivered_at\" IS NULL"
         }
       },
       "foreignKeys": {
@@ -2416,7 +2437,8 @@
           "name": "id",
           "type": "uuid",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */"
         },
         "business_id": {
           "name": "business_id",
