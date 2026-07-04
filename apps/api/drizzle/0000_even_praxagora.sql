@@ -1,6 +1,7 @@
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 CREATE EXTENSION IF NOT EXISTS citext;
+--> statement-breakpoint
 DO $$ BEGIN
  CREATE TYPE "public"."billing_interval" AS ENUM('monthly', 'annual');
 EXCEPTION
@@ -68,7 +69,7 @@ EXCEPTION
 END $$;
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "api_keys" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */ NOT NULL,
 	"business_id" uuid NOT NULL,
 	"name" text NOT NULL,
 	"key_hash" text NOT NULL,
@@ -81,7 +82,7 @@ CREATE TABLE IF NOT EXISTS "api_keys" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "audit_log" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */ NOT NULL,
 	"business_id" uuid NOT NULL,
 	"actor_user_id" uuid,
 	"actor_api_key_id" uuid,
@@ -96,7 +97,7 @@ CREATE TABLE IF NOT EXISTS "audit_log" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "business_members" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */ NOT NULL,
 	"business_id" uuid NOT NULL,
 	"user_id" uuid NOT NULL,
 	"role" "business_member_role",
@@ -108,7 +109,7 @@ CREATE TABLE IF NOT EXISTS "business_members" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "businesses" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */ NOT NULL,
 	"owner_id" uuid NOT NULL,
 	"name" text NOT NULL,
 	"logo_url" text,
@@ -124,7 +125,7 @@ CREATE TABLE IF NOT EXISTS "businesses" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "clients" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */ NOT NULL,
 	"business_id" uuid NOT NULL,
 	"name" text NOT NULL,
 	"email" text,
@@ -139,7 +140,7 @@ CREATE TABLE IF NOT EXISTS "clients" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "estimate_lines" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */ NOT NULL,
 	"estimate_id" uuid NOT NULL,
 	"item_id" uuid,
 	"description" text NOT NULL,
@@ -155,7 +156,7 @@ CREATE TABLE IF NOT EXISTS "estimate_lines" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "estimates" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */ NOT NULL,
 	"business_id" uuid NOT NULL,
 	"client_id" uuid NOT NULL,
 	"number" text NOT NULL,
@@ -185,7 +186,7 @@ CREATE TABLE IF NOT EXISTS "estimates" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "expenses" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */ NOT NULL,
 	"business_id" uuid NOT NULL,
 	"amount_cents" bigint NOT NULL,
 	"currency" char(3) NOT NULL,
@@ -202,7 +203,7 @@ CREATE TABLE IF NOT EXISTS "expenses" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "invoice_events" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */ NOT NULL,
 	"invoice_id" uuid NOT NULL,
 	"type" "invoice_event_type",
 	"channel" "delivery_channel",
@@ -212,7 +213,7 @@ CREATE TABLE IF NOT EXISTS "invoice_events" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "invoice_lines" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */ NOT NULL,
 	"invoice_id" uuid NOT NULL,
 	"item_id" uuid,
 	"description" text NOT NULL,
@@ -233,7 +234,7 @@ CREATE TABLE IF NOT EXISTS "invoice_number_sequences" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "invoices" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */ NOT NULL,
 	"business_id" uuid NOT NULL,
 	"client_id" uuid NOT NULL,
 	"number" text NOT NULL,
@@ -264,7 +265,7 @@ CREATE TABLE IF NOT EXISTS "invoices" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "items" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */ NOT NULL,
 	"business_id" uuid NOT NULL,
 	"name" text NOT NULL,
 	"description" text,
@@ -278,7 +279,7 @@ CREATE TABLE IF NOT EXISTS "items" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "payments" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */ NOT NULL,
 	"invoice_id" uuid NOT NULL,
 	"amount_cents" bigint NOT NULL,
 	"currency" char(3) NOT NULL,
@@ -295,7 +296,7 @@ CREATE TABLE IF NOT EXISTS "payments" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "price_change_log" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */ NOT NULL,
 	"business_id" uuid NOT NULL,
 	"old_price_cents" bigint,
 	"new_price_cents" bigint,
@@ -306,7 +307,7 @@ CREATE TABLE IF NOT EXISTS "price_change_log" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "recurring_invoices" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */ NOT NULL,
 	"business_id" uuid NOT NULL,
 	"client_id" uuid NOT NULL,
 	"template_json" jsonb NOT NULL,
@@ -324,7 +325,7 @@ CREATE TABLE IF NOT EXISTS "recurring_invoices" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "subscriptions" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */ NOT NULL,
 	"business_id" uuid NOT NULL,
 	"stripe_customer_id" text,
 	"stripe_subscription_id" text,
@@ -343,7 +344,7 @@ CREATE TABLE IF NOT EXISTS "subscriptions" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "users" (
-	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */ NOT NULL,
 	"email" text NOT NULL,
 	"clerk_id" text NOT NULL,
 	"full_name" text,
@@ -355,7 +356,7 @@ CREATE TABLE IF NOT EXISTS "users" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "webhook_deliveries" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */ NOT NULL,
 	"webhook_id" uuid NOT NULL,
 	"event_type" text NOT NULL,
 	"payload_json" jsonb NOT NULL,
@@ -369,7 +370,7 @@ CREATE TABLE IF NOT EXISTS "webhook_deliveries" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "webhooks" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() /* TODO: move to uuidv7 when pg18 lands */ NOT NULL,
 	"business_id" uuid NOT NULL,
 	"url" text NOT NULL,
 	"secret" text NOT NULL,
@@ -567,7 +568,7 @@ CREATE INDEX IF NOT EXISTS "idx_estimate_lines_estimate_position" ON "estimate_l
 CREATE INDEX IF NOT EXISTS "idx_estimate_lines_item_id" ON "estimate_lines" ("item_id");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_estimates_business_status_due_date" ON "estimates" ("business_id","status","due_date");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_estimates_client_status" ON "estimates" ("client_id","status");--> statement-breakpoint
-CREATE UNIQUE INDEX IF NOT EXISTS "idx_estimates_idempotency_key_partial" ON "estimates" ("business_id","idempotency_key");--> statement-breakpoint
+CREATE UNIQUE INDEX IF NOT EXISTS "idx_estimates_idempotency_key_partial" ON "estimates" ("business_id","idempotency_key") WHERE "idempotency_key" IS NOT NULL;--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_estimates_converted_invoice_id" ON "estimates" ("converted_invoice_id");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_expenses_business_date" ON "expenses" ("business_id","expense_date");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_expenses_business_category" ON "expenses" ("business_id","category");--> statement-breakpoint
@@ -576,16 +577,16 @@ CREATE INDEX IF NOT EXISTS "idx_invoice_lines_invoice_position" ON "invoice_line
 CREATE INDEX IF NOT EXISTS "idx_invoice_lines_item_id" ON "invoice_lines" ("item_id");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_invoices_business_status_due_date" ON "invoices" ("business_id","status","due_date");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_invoices_client_status" ON "invoices" ("client_id","status");--> statement-breakpoint
-CREATE UNIQUE INDEX IF NOT EXISTS "idx_invoices_idempotency_key_partial" ON "invoices" ("business_id","idempotency_key");--> statement-breakpoint
+CREATE UNIQUE INDEX IF NOT EXISTS "idx_invoices_idempotency_key_partial" ON "invoices" ("business_id","idempotency_key") WHERE "idempotency_key" IS NOT NULL;--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_invoices_parent_recurring_id" ON "invoices" ("parent_recurring_id");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_items_business_deleted_at" ON "items" ("business_id","deleted_at");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_payments_invoice_id" ON "payments" ("invoice_id");--> statement-breakpoint
-CREATE INDEX IF NOT EXISTS "idx_payments_stripe_intent" ON "payments" ("stripe_payment_intent_id");--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "idx_payments_stripe_intent" ON "payments" ("stripe_payment_intent_id") WHERE "stripe_payment_intent_id" IS NOT NULL;--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_price_change_log_business_id" ON "price_change_log" ("business_id");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_recurring_invoices_active_next_run_at" ON "recurring_invoices" ("active","next_run_at");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_recurring_invoices_business_id" ON "recurring_invoices" ("business_id");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_recurring_invoices_client_id" ON "recurring_invoices" ("client_id");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_subscriptions_business_id" ON "subscriptions" ("business_id");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_webhook_deliveries_webhook_delivered_at" ON "webhook_deliveries" ("webhook_id","delivered_at");--> statement-breakpoint
-CREATE INDEX IF NOT EXISTS "idx_webhook_deliveries_next_retry_at" ON "webhook_deliveries" ("next_retry_at");--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "idx_webhook_deliveries_next_retry_at" ON "webhook_deliveries" ("next_retry_at") WHERE "delivered_at" IS NULL;--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_webhooks_business_id" ON "webhooks" ("business_id");

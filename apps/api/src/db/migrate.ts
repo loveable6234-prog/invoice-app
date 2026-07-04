@@ -2,31 +2,31 @@ import { drizzle } from 'drizzle-orm/postgres-js';
 import { migrate } from 'drizzle-orm/postgres-js/migrator';
 import postgres from 'postgres';
 import * as dotenv from 'dotenv';
-import path from 'path';
+import * as path from 'path';
 
-// Load .env relative to project root
 dotenv.config({ path: path.resolve(__dirname, '../../../../.env') });
 
-const runMigrate = async () => {
-  if (!process.env.DATABASE_URL) {
-    throw new Error('DATABASE_URL is not defined in the environment');
-  }
+const connectionString = process.env.DATABASE_URL;
 
-  const sql = postgres(process.env.DATABASE_URL, { max: 1 });
+if (!connectionString) {
+  throw new Error('DATABASE_URL is required to run migrations');
+}
+
+const runMigrate = async () => {
+  const sql = postgres(connectionString, { max: 1 });
   const db = drizzle(sql);
 
   console.log('Running migrations...');
 
-  const migrationsFolder = path.resolve(__dirname, '../../drizzle');
+  await migrate(db, { migrationsFolder: './drizzle' });
 
-  await migrate(db, { migrationsFolder });
-
-  console.log('Migrations complete');
+  console.log('Migrations complete!');
 
   await sql.end();
 };
 
 runMigrate().catch((err) => {
-  console.error('Migration failed:', err);
+  console.error('Migration failed');
+  console.error(err);
   process.exit(1);
 });
