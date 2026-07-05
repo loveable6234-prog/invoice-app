@@ -567,7 +567,7 @@ CREATE INDEX IF NOT EXISTS "idx_estimate_lines_estimate_position" ON "estimate_l
 CREATE INDEX IF NOT EXISTS "idx_estimate_lines_item_id" ON "estimate_lines" ("item_id");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_estimates_business_status_due_date" ON "estimates" ("business_id","status","due_date");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_estimates_client_status" ON "estimates" ("client_id","status");--> statement-breakpoint
-CREATE UNIQUE INDEX IF NOT EXISTS "idx_estimates_idempotency_key_partial" ON "estimates" ("business_id","idempotency_key");--> statement-breakpoint
+CREATE UNIQUE INDEX IF NOT EXISTS "idx_estimates_idempotency_key_partial" ON "estimates" ("business_id","idempotency_key") WHERE "idempotency_key" IS NOT NULL;--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_estimates_converted_invoice_id" ON "estimates" ("converted_invoice_id");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_expenses_business_date" ON "expenses" ("business_id","expense_date");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_expenses_business_category" ON "expenses" ("business_id","category");--> statement-breakpoint
@@ -576,16 +576,16 @@ CREATE INDEX IF NOT EXISTS "idx_invoice_lines_invoice_position" ON "invoice_line
 CREATE INDEX IF NOT EXISTS "idx_invoice_lines_item_id" ON "invoice_lines" ("item_id");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_invoices_business_status_due_date" ON "invoices" ("business_id","status","due_date");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_invoices_client_status" ON "invoices" ("client_id","status");--> statement-breakpoint
-CREATE UNIQUE INDEX IF NOT EXISTS "idx_invoices_idempotency_key_partial" ON "invoices" ("business_id","idempotency_key");--> statement-breakpoint
+CREATE UNIQUE INDEX IF NOT EXISTS "idx_invoices_idempotency_key_partial" ON "invoices" ("business_id","idempotency_key") WHERE "idempotency_key" IS NOT NULL;--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_invoices_parent_recurring_id" ON "invoices" ("parent_recurring_id");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_items_business_deleted_at" ON "items" ("business_id","deleted_at");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_payments_invoice_id" ON "payments" ("invoice_id");--> statement-breakpoint
-CREATE INDEX IF NOT EXISTS "idx_payments_stripe_intent" ON "payments" ("stripe_payment_intent_id");--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "idx_payments_stripe_intent" ON "payments" ("stripe_payment_intent_id") WHERE "stripe_payment_intent_id" IS NOT NULL;--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_price_change_log_business_id" ON "price_change_log" ("business_id");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_recurring_invoices_active_next_run_at" ON "recurring_invoices" ("active","next_run_at");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_recurring_invoices_business_id" ON "recurring_invoices" ("business_id");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_recurring_invoices_client_id" ON "recurring_invoices" ("client_id");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_subscriptions_business_id" ON "subscriptions" ("business_id");--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_webhook_deliveries_webhook_delivered_at" ON "webhook_deliveries" ("webhook_id","delivered_at");--> statement-breakpoint
-CREATE INDEX IF NOT EXISTS "idx_webhook_deliveries_next_retry_at" ON "webhook_deliveries" ("next_retry_at");--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "idx_webhook_deliveries_next_retry_at" ON "webhook_deliveries" ("next_retry_at") WHERE "delivered_at" IS NULL;--> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "idx_webhooks_business_id" ON "webhooks" ("business_id");
