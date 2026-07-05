@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS "idx_subscriptions_stripe_id" ON "subscriptions" ("stripe_subscription_id") WHERE "stripe_subscription_id" IS NOT NULL;
