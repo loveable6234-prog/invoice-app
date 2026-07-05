@@ -1,6 +1,3 @@
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
-CREATE EXTENSION IF NOT EXISTS pg_trgm;
-CREATE EXTENSION IF NOT EXISTS citext;
 DO $$ BEGIN
  CREATE TYPE "public"."billing_interval" AS ENUM('monthly', 'annual');
 EXCEPTION

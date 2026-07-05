@@ -1,0 +1,3 @@
+## 2024-07-05 - Missing webhook indexes
+**Learning:** External API identifiers (like Stripe customer or subscription IDs) are frequently queried during incoming webhooks, but aren't queried for rows where they are null. Creating partial indexes (using `.where()`) on these fields drastically reduces index size and speeds up webhook processing. However, Drizzle v0.21.x silently omits these `WHERE` clauses from generated `.sql` and `_snapshot.json` files.
+**Action:** When adding partial indexes with Drizzle, always manually append the `WHERE` clause to the generated `.sql` file and the `where` property to the `_snapshot.json` file.
